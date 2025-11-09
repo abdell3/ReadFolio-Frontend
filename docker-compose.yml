@@ -1,0 +1,11 @@
+services:
+  frontend:
+    build: .
+    container_name: readfolio-frontend
+    ports:
+      - "5173:80"
+    env_file:
+      - .env.local
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://host.docker.internal:4000/graphql}
+    restart: unless-stopped
